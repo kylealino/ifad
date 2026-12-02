@@ -34,6 +34,25 @@
 	// Leaving the mobile layout with the drawer open shouldn't leave the page locked
 	DESKTOP.addEventListener('change', function () { setOpen(false); });
 
+	// Folding menu groups (QMIS): the group of the current page is open; the others
+	// open and close on a click, remembered per browser
+	document.querySelectorAll('.fods-nav-fold').forEach(function (btn) {
+		var key = 'fods.navgroup.' + btn.getAttribute('data-nav-group');
+		var list = document.getElementById(btn.getAttribute('aria-controls'));
+		if (!list) { return; }
+		function set(open, remember) {
+			list.classList.toggle('is-folded', !open);
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			if (remember) { try { localStorage.setItem(key, open ? '1' : '0'); } catch (e) {} }
+		}
+		if (btn.getAttribute('data-nav-current') !== '1') {
+			var saved = null;
+			try { saved = localStorage.getItem(key); } catch (e) {}
+			if (saved === '1') { set(true, false); }
+		}
+		btn.addEventListener('click', function () { set(list.classList.contains('is-folded'), true); });
+	});
+
 	// Keep the current page's menu item in view in a long sidebar
 	var active = document.querySelector('.fods-nav-link.active');
 	if (active && active.scrollIntoView) { active.scrollIntoView({ block: 'nearest' }); }

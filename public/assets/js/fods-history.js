@@ -33,7 +33,19 @@
 		DOCUMENT_REMOVED: ['Document removed', 'red', 'ti-trash', 'update'],
 		ACTIVATED: ['Activated', 'slate', 'ti-player-play', 'status'],
 		DEACTIVATED: ['Deactivated', 'slate', 'ti-player-pause', 'status'],
-		PERMISSIONS_UPDATED: ['Permissions updated', 'amber', 'ti-shield-check', 'update']
+		PERMISSIONS_UPDATED: ['Permissions updated', 'amber', 'ti-shield-check', 'update'],
+		// VRP requests
+		SCHEDULED: ['Scheduled and assigned', 'indigo', 'ti-calendar-event', 'status'],
+		RESCHEDULED: ['Schedule changed', 'amber', 'ti-calendar-repeat', 'update'],
+		STARTED: ['Started (trip out / work began)', 'teal', 'ti-player-play', 'status'],
+		COMPLETED: ['Completed', 'green', 'ti-circle-check', 'approval'],
+		DEPARTED: ['Departed (recorded by hand)', 'teal', 'ti-arrow-up-right', 'status'],
+		ARRIVED: ['Arrived (recorded by hand)', 'green', 'ti-map-pin', 'status'],
+		TRIPLOG_UNDONE: ['Trip log entry removed', 'slate', 'ti-arrow-back-up', 'update'],
+		FEEDBACK: ['Feedback given', 'teal', 'ti-star', 'update'],
+		// QMIS documents
+		REVISED: ['New revision', 'indigo', 'ti-versions', 'status'],
+		CANCELLED: ['Cancelled by the requester', 'red', 'ti-ban', 'status']
 	};
 
 	// Field names that read better spelled out

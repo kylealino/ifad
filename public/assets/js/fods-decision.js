@@ -12,6 +12,9 @@
 //     maxlength: 100,
 //     submit: function (remarks, done) { ...post...; on success FodsDecision.close(); always done(); }
 //   });
+// mode 'confirm' is a plain yes / no in the same look, in place of the browser's confirm():
+// no remarks box; message (text), verb (the button, e.g. 'Delete'), icon ('ti-trash'),
+// tone 'danger' (red, default) | 'warning' | 'teal', busyLabel; the focus starts on Cancel.
 (function () {
 	var el = null, backdrop = null, opts = null, busy = false, returnFocus = null;
 
@@ -36,7 +39,7 @@
 		el.innerHTML = '<div class="fods-confirm-head"><div class="fods-modal-icon" id="fodsDecIcon"></div>'
 			+ '<div style="min-width:0;flex:1"><h5 class="fods-confirm-title" id="fodsDecTitle"></h5><div class="fods-confirm-sub" id="fodsDecSub"></div></div>'
 			+ '<button type="button" class="btn-close" data-dec-close aria-label="Close"></button></div>'
-			+ '<div class="fods-confirm-body"><dl class="fods-confirm-facts" id="fodsDecFacts"></dl>'
+			+ '<div class="fods-confirm-body"><p class="fods-confirm-msg" id="fodsDecMsg"></p><dl class="fods-confirm-facts" id="fodsDecFacts"></dl>'
 			+ '<label class="form-label" for="fodsDecRemarks" id="fodsDecLabel"></label>'
 			+ '<textarea class="form-control" id="fodsDecRemarks" rows="3"></textarea>'
 			+ '<div class="invalid-feedback">Give the reason for returning it.</div></div>'
@@ -57,12 +60,19 @@
 		build();
 		opts = o || {};
 		busy = false;
+		var plain = opts.mode === 'confirm';
 		var approve = opts.mode !== 'disapprove';
-		var verb = approve ? (opts.verb || 'Approve') : 'Disapprove';
+		var verb = plain ? (opts.verb || 'Confirm') : (approve ? (opts.verb || 'Approve') : 'Disapprove');
+		var tone = plain ? ({ warning: ['tone-amber', 'btn-warning'], teal: ['tone-teal', 'btn-fods'] }[opts.tone] || ['tone-red', 'btn-danger']) : null;
 
 		var icon = el.querySelector('#fodsDecIcon');
-		icon.className = 'fods-modal-icon ' + (approve ? 'tone-green' : 'tone-red');
-		icon.innerHTML = '<i class="ti ' + (approve ? 'ti-check' : 'ti-arrow-back-up') + '"></i>';
+		icon.className = 'fods-modal-icon ' + (plain ? tone[0] : (approve ? 'tone-green' : 'tone-red'));
+		icon.innerHTML = '<i class="ti ' + (plain ? (opts.icon || 'ti-alert-triangle') : (approve ? 'ti-check' : 'ti-arrow-back-up')) + '"></i>';
+		var msg = el.querySelector('#fodsDecMsg');
+		msg.textContent = opts.message || '';
+		msg.classList.toggle('d-none', !opts.message);
+		el.querySelector('#fodsDecLabel').classList.toggle('d-none', plain);
+		el.querySelector('#fodsDecRemarks').classList.toggle('d-none', plain);
 		el.querySelector('#fodsDecTitle').textContent = opts.title || verb;
 		el.querySelector('#fodsDecSub').textContent = opts.subtitle || '';
 		el.querySelector('#fodsDecFacts').innerHTML = (opts.facts || []).filter(function (f) { return f && f[1] !== '' && f[1] != null; })
@@ -74,10 +84,11 @@
 		remarks.maxLength = opts.maxlength || 100;
 		var btn = el.querySelector('#fodsDecConfirm');
 		btn.disabled = false;
-		btn.className = 'btn btn-sm px-4 ' + (approve ? 'btn-success' : 'btn-danger');
+		btn.className = 'btn btn-sm px-4 ' + (plain ? tone[1] : (approve ? 'btn-success' : 'btn-danger'));
 		btn.textContent = verb;
 		btn.setAttribute('data-label', verb);
 		el.classList.toggle('is-return', !approve);
+		el.classList.toggle('is-plain', plain);
 
 		var host = opts.host || document.body;
 		if (el.parentNode !== host) { host.appendChild(backdrop); host.appendChild(el); }
@@ -85,7 +96,8 @@
 		void el.offsetWidth;
 		backdrop.classList.add('is-open');
 		el.classList.add('is-open');
-		setTimeout(function () { remarks.focus(); }, 60);
+		// a plain confirm starts on Cancel, so Enter never deletes by accident
+		setTimeout(function () { (plain ? el.querySelector('.fods-confirm-foot [data-dec-close]') : remarks).focus(); }, 60);
 	}
 
 	function close() {
@@ -108,7 +120,7 @@
 		busy = true;
 		var btn = el.querySelector('#fodsDecConfirm');
 		btn.disabled = true;
-		btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving...';
+		btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + esc(opts.busyLabel || 'Saving...');
 		var done = function () {
 			busy = false;
 			btn.disabled = false;

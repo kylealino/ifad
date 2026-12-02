@@ -29,7 +29,8 @@ class FodsCsp implements FilterInterface
             "script-src 'self' 'unsafe-inline' " . self::CDNS,
             "style-src 'self' 'unsafe-inline' " . self::CDNS . " https://fonts.googleapis.com",
             "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
-            "img-src 'self' data: blob: " . self::CDNS,
+            // + the OpenStreetMap tiles of the VRP live tracking maps (Leaflet comes from cdnjs)
+            "img-src 'self' data: blob: " . self::CDNS . " https://tile.openstreetmap.org",
             "connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com",
             "frame-src 'self' blob:",
             "worker-src 'self' blob:",

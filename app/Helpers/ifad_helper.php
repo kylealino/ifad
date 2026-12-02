@@ -21,6 +21,8 @@ if (!function_exists('ifad_can_open')) {
      * Whether the signed-in user may open a system:
      *   fods - any FODS access right (their FODS role grants at least one module)
      *   sorf - a SORF role (set in User Management) that opens at least one SORF page
+     *   vrp  - everyone signed in (anyone may book a vehicle or file a job order;
+     *          the VRP access codes open its staff pages)
      * Systems still coming soon open for nobody.
      */
     function ifad_can_open(string $system): bool
@@ -35,9 +37,14 @@ if (!function_exists('ifad_can_open')) {
         $open = false;
         try {
             if ($system === 'fods') {
-                $open = count(fods_user_access_codes()) > 0;
+                // VRP codes alone do not open FODS
+                $open = count(array_filter(array_keys(fods_user_access_codes()), fn ($c) => !in_array(substr((string) $c, 0, 2), array_merge(\Config\AccessCodes::VRP_FAMILIES, \Config\AccessCodes::QMIS_FAMILIES), true))) > 0;
             } elseif ($system === 'sorf') {
                 $open = drf_current_user()['username'] !== '' && drf_home_path() !== null;
+            } elseif ($system === 'vrp' || $system === 'qmis') {
+                // everyone signed in: VRP (anyone may book a vehicle or file a job order) and
+                // QMIS (everyone reads the QMS documents); their access codes open the staff pages
+                $open = (string) session('__xsys_myuserzicas__') !== '';
             }
         } catch (\Throwable $e) {
             // a system whose database is down simply does not open
@@ -69,6 +76,12 @@ if (!function_exists('ifad_home')) {
         if ($system === 'sorf') {
             return drf_home_path() ?? 'portal';
         }
+        if ($system === 'vrp') {
+            return 'vrp/myrequest?meaction=MAIN';
+        }
+        if ($system === 'qmis') {
+            return 'qmis/mymanual?meaction=MAIN&type=qm';
+        }
         return 'portal';
     }
 }
@@ -84,6 +97,8 @@ if (!function_exists('ifad_current_system')) {
         $first = explode('/', uri_string())[0];
         if ($first === 'sorf') {
             $system = 'sorf';
+        } elseif ($first === 'vrp' || $first === 'qmis') {
+            $system = $first;
         } elseif ($first === 'portal' || $first === '') {
             return 'portal';
         } elseif (in_array($first, config(\Config\Systems::class)->shared, true)) {
@@ -156,7 +171,78 @@ if (!function_exists('ifad_nav')) {
             return $groups;
         }
 
+        if ($system === 'vrp' || $system === 'qmis') {
+            // the page: 'vrp/myrequest' (first two segments); a QMIS manual page also by its ?type=
+            $current = implode('/', array_slice(explode('/', uri_string()), 0, 2));
+            $counts = null;
+            $groups = [];
+            $type = (string) service('request')->getGet('type');
+            foreach (config(\Config\Navigation::class)->{$system} as $group) {
+                $items = [];
+                foreach ($group['items'] as $item) {
+                    if ($item['access'] !== null && !fods_has_any_access((array) $item['access'])) {
+                        continue;
+                    }
+                    // a module still to come: listed, not linked
+                    if (!empty($item['soon'])) {
+                        $item['url'] = '';
+                        $item['active'] = false;
+                        $items[] = $item;
+                        continue;
+                    }
+                    $item['url'] = site_url($item['route']) . ($item['query'] !== '' ? '?' . $item['query'] : '');
+                    parse_str($item['query'], $q);
+                    $item['active'] = $item['route'] === $current && (!isset($q['type']) || $q['type'] === $type);
+                    if (!empty($item['count'])) {
+                        try {
+                            $counts = $counts ?? model($system === 'vrp' ? 'App\Models\Vrp\MyRequestModel' : 'App\Models\Qmis\MyDcrModel')->counts();
+                            $item['count'] = $counts[$item['count']] ?? 0;
+                        } catch (\Throwable $e) {
+                            log_message('error', strtoupper($system) . ' sidebar badge: ' . $e->getMessage());
+                            $item['count'] = 0;
+                        }
+                    }
+                    $items[] = $item;
+                }
+                if ($items) {
+                    // a folding group (QMIS) starts open when it holds the current page
+                    $groups[] = ['label' => $group['label'], 'items' => $items, 'key' => $group['key'] ?? '', 'collapsible' => !empty($group['collapsible']),
+                        'open' => (bool) array_filter($items, fn ($i) => !empty($i['active']))];
+                }
+            }
+            return $groups;
+        }
+
         // the portal (and shared pages reached from it) has no sidebar
         return [];
+    }
+}
+
+if (!function_exists('ifad_qmis_role')) {
+    /**
+     * What the signed-in user does in QMIS, for the header's role line:
+     * 'Document Controller' with any Quality Manual code, else 'Reader'.
+     */
+    function ifad_qmis_role(): string
+    {
+        return fods_has_any_access([\Config\AccessCodes::QMSMANUAL_ADD, \Config\AccessCodes::QMSMANUAL_UPDATE, \Config\AccessCodes::QMSMANUAL_DELETE, \Config\AccessCodes::QMSPROC_ADD, \Config\AccessCodes::QMSPROC_UPDATE, \Config\AccessCodes::QMSPROC_DELETE, \Config\AccessCodes::QMSWI_ADD, \Config\AccessCodes::QMSWI_UPDATE, \Config\AccessCodes::QMSWI_DELETE, \Config\AccessCodes::QMSFORM_ADD, \Config\AccessCodes::QMSFORM_UPDATE, \Config\AccessCodes::QMSFORM_DELETE, \Config\AccessCodes::QMSFO_ADD, \Config\AccessCodes::QMSFO_UPDATE, \Config\AccessCodes::QMSFO_DELETE, \Config\AccessCodes::QMSQP_ADD, \Config\AccessCodes::QMSQP_UPDATE, \Config\AccessCodes::QMSQP_DELETE, \Config\AccessCodes::QMSMANDATE_ADD, \Config\AccessCodes::QMSMANDATE_UPDATE, \Config\AccessCodes::QMSMANDATE_DELETE, \Config\AccessCodes::QMSQO_ADD, \Config\AccessCodes::QMSQO_UPDATE, \Config\AccessCodes::QMSQO_DELETE, \Config\AccessCodes::QMSML_ADD, \Config\AccessCodes::QMSML_UPDATE, \Config\AccessCodes::QMSML_DELETE, \Config\AccessCodes::QMSDCR_APPROVE]) ? 'Document Controller' : 'Reader';
+    }
+}
+
+if (!function_exists('ifad_vrp_role')) {
+    /**
+     * What the signed-in user does in VRP, for the header's role line:
+     * the staff pages they can open (Approver, Scheduler, Service, Library),
+     * or 'Requester' for everyone else.
+     */
+    function ifad_vrp_role(): string
+    {
+        $roles = array_keys(array_filter([
+            'Approver' => fods_has_access(\Config\AccessCodes::VRPAPPROVAL_VIEW),
+            'Scheduler' => fods_has_access(\Config\AccessCodes::VRPSCHEDULE_VIEW),
+            'Service' => fods_has_access(\Config\AccessCodes::VRPSERVICE_VIEW),
+            'Library' => fods_has_any_access([\Config\AccessCodes::VRPVEHICLE_VIEW, \Config\AccessCodes::VRPDRIVER_VIEW, \Config\AccessCodes::VRPFACILITY_VIEW, \Config\AccessCodes::VRPMAINT_VIEW]),
+        ]));
+        return $roles ? implode(', ', $roles) : 'Requester';
     }
 }

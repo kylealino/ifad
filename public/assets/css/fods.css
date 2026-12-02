@@ -81,6 +81,16 @@ body { background: var(--fods-bg); overflow-x: hidden; font-size: .875rem; }
 }
 .fods-nav-link.active i { opacity: 1; }
 .fods-nav-link .badge { margin-left: auto; }
+/* a folding menu group (QMIS: QM, IQA), like the office QMIS menus */
+.fods-nav-fold { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; border-radius: 8px; }
+.fods-nav-fold:hover { color: rgba(255,255,255,.75); }
+.fods-nav-fold .ti { font-size: .9rem; transition: transform .15s ease; }
+.fods-nav-fold[aria-expanded="false"] .ti { transform: rotate(-90deg); }
+.fods-nav-list.is-folded { display: none; }
+/* a module still to come (QMIS): listed, muted, not a link */
+.fods-nav-link.is-soon { cursor: default; color: rgba(255,255,255,.38); }
+.fods-nav-link.is-soon:hover { background: transparent; color: rgba(255,255,255,.38); }
+.fods-nav-soon { margin-left: auto; font-size: .62rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .08rem .4rem; border-radius: 999px; background: rgba(245,158,11,.16); color: #fbbf24; }
 .fods-nav-text { overflow: hidden; text-overflow: ellipsis; }
 
 .fods-sidebar-foot { padding: .75rem; border-top: 1px solid rgba(255,255,255,.07); flex-shrink: 0; }
@@ -153,10 +163,14 @@ body { background: var(--fods-bg); overflow-x: hidden; font-size: .875rem; }
   .fods-collapsed .fods-brand { justify-content: center; padding: 0; }
   .fods-collapsed .fods-brand-text,
   .fods-collapsed .fods-nav-text,
-  .fods-collapsed .fods-nav-link .badge { display: none; }
+  .fods-collapsed .fods-nav-link .badge,
+  .fods-collapsed .fods-nav-soon { display: none; }
   .fods-collapsed .fods-nav-label { font-size: 0; padding: .6rem 0 .3rem; }
   .fods-collapsed .fods-nav-label::after { content: ""; display: block; height: 1px; margin: 0 .75rem; background: rgba(255,255,255,.1); }
   .fods-collapsed .fods-nav-link { justify-content: center; padding: .65rem 0; }
+  /* icon-only sidebar: no group titles to click, so folding groups show their icons */
+  .fods-collapsed .fods-nav-list.is-folded { display: block; }
+  .fods-collapsed .fods-nav-fold .ti { display: none; }
 }
 
 /* ---------------------------------------------------------------------
@@ -794,5 +808,8 @@ a.ifad-tile.is-soon:hover .ifad-tile-go > .ti.is-ghost { border-color:var(--fods
 .fods-confirm-facts dt { font-weight:400; color:var(--fods-muted); white-space:nowrap; }
 .fods-confirm-facts dd { margin:0; color:var(--fods-text); font-weight:500; text-align:right; overflow-wrap:anywhere; }
 .fods-confirm-facts .is-key dd { font-size:1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.fods-confirm-msg { margin:0 0 .9rem; font-size:.88rem; color:var(--fods-text); line-height:1.5; }
+.fods-confirm.is-plain .fods-confirm-facts { margin-bottom:0; }
+.fods-confirm.is-plain .fods-confirm-body { padding-bottom:1.1rem; }
 .fods-confirm-foot { display:flex; justify-content:flex-end; gap:.5rem; padding:.9rem 1.5rem; border-top:1px solid var(--fods-border); background:#fafbfc; border-radius:0 0 18px 18px; }
 @media (prefers-reduced-motion: reduce) { .fods-confirm, .fods-confirm-backdrop { transition:none; } }

@@ -32,6 +32,15 @@ class MyHistoryModel extends Model
 		'user' => ['label' => 'User', 'view' => [\Config\AccessCodes::USERMGMT_VIEW]],
 		'role' => ['label' => 'Role', 'view' => [\Config\AccessCodes::USERMGMT_VIEW]],
 		'approvermap' => ['label' => 'Approver', 'view' => [\Config\AccessCodes::APPROVERMAP_VIEW]],
+		// VRP: staff open any request's history here; requesters see their own
+		// request's timeline in its window (Vrp\MyRequestModel::request_load)
+		'vrp' => ['label' => 'VRP request', 'view' => [\Config\AccessCodes::VRPAPPROVAL_VIEW, \Config\AccessCodes::VRPSCHEDULE_VIEW, \Config\AccessCodes::VRPSERVICE_VIEW, \Config\AccessCodes::VRPVEHICLE_VIEW, \Config\AccessCodes::VRPDRIVER_VIEW, \Config\AccessCodes::VRPFACILITY_VIEW, \Config\AccessCodes::VRPMAINT_VIEW]],
+		'vrpvehicle' => ['label' => 'Vehicle', 'view' => [\Config\AccessCodes::VRPVEHICLE_VIEW]],
+		'vrpdriver' => ['label' => 'Driver', 'view' => [\Config\AccessCodes::VRPDRIVER_VIEW]],
+		'vrpasset' => ['label' => 'Facility / equipment', 'view' => [\Config\AccessCodes::VRPFACILITY_VIEW]],
+		// QMIS: the document controllers (Quality Manual codes) read a document's history
+		'qmsdcr' => ['label' => 'Document change request', 'view' => [\Config\AccessCodes::QMSDCR_VIEW, \Config\AccessCodes::QMSDCR_APPROVE]],
+		'qmsdoc' => ['label' => 'QMS document', 'view' => [\Config\AccessCodes::QMSMANUAL_ADD, \Config\AccessCodes::QMSMANUAL_UPDATE, \Config\AccessCodes::QMSMANUAL_DELETE, \Config\AccessCodes::QMSPROC_ADD, \Config\AccessCodes::QMSPROC_UPDATE, \Config\AccessCodes::QMSPROC_DELETE, \Config\AccessCodes::QMSWI_ADD, \Config\AccessCodes::QMSWI_UPDATE, \Config\AccessCodes::QMSWI_DELETE, \Config\AccessCodes::QMSFORM_ADD, \Config\AccessCodes::QMSFORM_UPDATE, \Config\AccessCodes::QMSFORM_DELETE, \Config\AccessCodes::QMSFO_ADD, \Config\AccessCodes::QMSFO_UPDATE, \Config\AccessCodes::QMSFO_DELETE, \Config\AccessCodes::QMSQP_ADD, \Config\AccessCodes::QMSQP_UPDATE, \Config\AccessCodes::QMSQP_DELETE, \Config\AccessCodes::QMSMANDATE_ADD, \Config\AccessCodes::QMSMANDATE_UPDATE, \Config\AccessCodes::QMSMANDATE_DELETE, \Config\AccessCodes::QMSQO_ADD, \Config\AccessCodes::QMSQO_UPDATE, \Config\AccessCodes::QMSQO_DELETE, \Config\AccessCodes::QMSML_ADD, \Config\AccessCodes::QMSML_UPDATE, \Config\AccessCodes::QMSML_DELETE]],
 	];
 
 	// Columns never listed as changes (the approval state is logged as its own actions)
@@ -134,6 +143,7 @@ class MyHistoryModel extends Model
 		'uacs' => ['mst_uacs', 'uacs_code', 'added_by', 'added_at', null],
 		'user' => ['myua_user', 'username', 'added_by', 'added_at', null],
 		'role' => ['tbl_roles', 'role_name', 'added_by', 'added_at', null],
+		// (VRP is not here: it has logged every step since it started)
 	];
 
 	// A record's history, newest first, plus what the record itself shows for anything

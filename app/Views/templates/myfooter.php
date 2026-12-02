@@ -20,10 +20,10 @@
   <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
-  <script src="<?=base_url('assets/js/fods-layout.js?v=1')?>"></script>
+  <script src="<?=base_url('assets/js/fods-layout.js?v=2')?>"></script>
   <script src="<?=base_url('assets/js/fods-inbox.js?v=5')?>"></script>
-  <script src="<?=base_url('assets/js/fods-history.js?v=10')?>"></script>
-  <script src="<?=base_url('assets/js/fods-decision.js?v=1')?>"></script>
+  <script src="<?=base_url('assets/js/fods-history.js?v=13')?>"></script>
+  <script src="<?=base_url('assets/js/fods-decision.js?v=2')?>"></script>
   <script src="<?=base_url('assets/js/fods-flash.js?v=2')?>"></script>
   <?php foreach ($footScripts ?? [] as $script): ?>
   <script src="<?= esc($script, 'attr') ?>"></script>
@@ -40,8 +40,8 @@ if (session('__xsys_myuserzicas_is_logged__') && session('__xsys_myuserzicas__')
             'site' => site_url(),
             'me' => (string) session('__xsys_myuserzicas__'),
             'firstName' => explode(' ', trim((string) $fods_ai_user['full_name']))[0],
-            'areas' => model('App\Models\MyAssistantModel')->areas(),
-            'configured' => \App\Models\MyAssistantModel::configured(),
+            'areas' => model('App\Models\Fods\MyAssistantModel')->areas(),
+            'configured' => \App\Models\Fods\MyAssistantModel::configured(),
         ];
     } catch (\Throwable $e) {
         log_message('error', 'Assistant panel: ' . $e->getMessage());

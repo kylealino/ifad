@@ -54,17 +54,16 @@ class Systems extends BaseConfig
             'steps' => ['Submit Document Request', 'Review and Approval', 'Processing and Routing', 'Release and Notification', 'Status Tracking and Records Management'],
             'tip' => 'SORF is for special order and travel order requests: file one, follow its approval, and get the signed document.',
         ],
-        'rfms' => [
+        'vrp' => [
             'no' => 3,
             'area' => 'Resource & Facilities Management',
             'name' => 'Vehicle Request Portal and Job Order / Repair Request System',
-            'short' => 'Resource & Facilities',
-            'tab' => 'Facilities',
+            'short' => 'VRP',
             'icon' => 'ti-car',
             'tone' => 'tone-amber',
-            'status' => 'soon',
+            'status' => 'live',
             'steps' => ['Submit Request (Vehicle / Job Order)', 'Review and Approval', 'Scheduling / Assignment', 'Utilization / Service Implementation', 'Completion and Feedback', 'Status Tracking and Asset / Maintenance Records'],
-            'tip' => 'Coming soon: book a vehicle or file a job order or repair request, then follow it until the work is done.',
+            'tip' => 'VRP is where you book a vehicle or file a job order or repair request, then follow it from approval and scheduling until the work is done and you rate it.',
         ],
         'qmis' => [
             'no' => 4,
@@ -73,9 +72,9 @@ class Systems extends BaseConfig
             'short' => 'QMIS',
             'icon' => 'ti-certificate',
             'tone' => 'tone-slate',
-            'status' => 'soon',
+            'status' => 'live',
             'steps' => ['Manage QMS Documents (Policies, Procedures, Forms)', 'Process and Compliance Monitoring', 'Internal Audit Management', 'Corrective and Preventive Action (CAPA)', 'Management Review', 'Quality Reports and Dashboards'],
-            'tip' => 'Coming soon: QMIS for QMS documents, internal audits, corrective actions and management reviews.',
+            'tip' => 'QMIS keeps the QMS documents: open the Quality Manual and every earlier revision of it. Internal audits, corrective actions and management reviews come next.',
         ],
         'ihrmis' => [
             'no' => 5,

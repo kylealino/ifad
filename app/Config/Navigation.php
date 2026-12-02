@@ -124,4 +124,83 @@ class Navigation extends BaseConfig
             ],
         ],
     ];
+
+    /**
+     * Sidebar of VRP (Vehicle Request Portal and Job Order / Repair Request
+     * System, IFAD Portal system 3), read by ifad_nav('vrp'). Same item keys
+     * as $groups (route, query, access: null = everyone signed in), plus
+     *   route - the page under vrp/ ('vrp/myrequest')
+     *   count - which waiting count to show as a badge (Vrp\MyRequestModel::counts())
+     */
+    public array $vrp = [
+        [
+            'label' => 'Requests',
+            'items' => [
+                // the whole flow on one page: everyone's own requests, staff see all; the
+                // badge counts what waits for this user (approve, schedule, close, correct, rate)
+                ['label' => 'Requests', 'icon' => 'ti-car', 'route' => 'vrp/myrequest', 'query' => 'meaction=MAIN', 'access' => null, 'count' => 'requests'],
+            ],
+        ],
+        [
+            'label' => 'Records',
+            'items' => [
+                // every vehicle on the road now, on one map (no GPS: positions estimated from the schedule)
+                ['label' => 'Live Tracking', 'icon' => 'ti-map-pin', 'route' => 'vrp/mytracking', 'query' => 'meaction=MAIN', 'access' => [AccessCodes::VRPAPPROVAL_VIEW, AccessCodes::VRPSCHEDULE_VIEW, AccessCodes::VRPSERVICE_VIEW, AccessCodes::VRPVEHICLE_VIEW, AccessCodes::VRPDRIVER_VIEW, AccessCodes::VRPFACILITY_VIEW, AccessCodes::VRPMAINT_VIEW]],
+                ['label' => 'Maintenance Records', 'icon' => 'ti-tool', 'route' => 'vrp/mymaintenance', 'query' => 'meaction=MAIN', 'access' => AccessCodes::VRPMAINT_VIEW],
+            ],
+        ],
+        [
+            // the lists scheduling and job orders pick from, one module each
+            'label' => 'Library',
+            'items' => [
+                ['label' => 'Vehicles', 'icon' => 'ti-car', 'route' => 'vrp/myvehicles', 'query' => 'meaction=MAIN', 'access' => AccessCodes::VRPVEHICLE_VIEW],
+                ['label' => 'Drivers', 'icon' => 'ti-steering-wheel', 'route' => 'vrp/mydrivers', 'query' => 'meaction=MAIN', 'access' => AccessCodes::VRPDRIVER_VIEW],
+                ['label' => 'Facilities & Equipment', 'icon' => 'ti-building', 'route' => 'vrp/myfacilities', 'query' => 'meaction=MAIN', 'access' => AccessCodes::VRPFACILITY_VIEW],
+            ],
+        ],
+    ];
+
+    /**
+     * Sidebar of QMIS (Quality Management Information System, IFAD Portal
+     * system 4), read by ifad_nav('qmis'). Same keys as $vrp; a manual page is
+     * matched by its ?type= too (one engine, qmis/mymanual, for every manual).
+     *   soon - a module still to come: listed (muted, "Soon"), not linked
+     * Its groups are the office QMIS's menus (QM, IQA) and fold like them
+     * ('collapsible', 'key'): only the group of the current page starts open.
+     */
+    public array $qmis = [
+        [
+            'label' => 'QM · Quality Management',
+            'key' => 'qm',
+            'collapsible' => true,
+            'items' => [
+                ['label' => 'Quality Manual', 'icon' => 'ti-book-2', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=qm', 'access' => null],
+                ['label' => 'Procedures Manual', 'icon' => 'ti-list-check', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=pm', 'access' => null],
+                ['label' => 'Work Instructions Manual', 'icon' => 'ti-clipboard-text', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=wi', 'access' => null],
+                ['label' => 'Forms Manual', 'icon' => 'ti-forms', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=fm', 'access' => null],
+                ['label' => 'Functional Objectives', 'icon' => 'ti-target', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=fo', 'access' => null],
+                ['label' => 'Quality Policy', 'icon' => 'ti-shield-check', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=qp', 'access' => null],
+                ['label' => 'Mandate', 'icon' => 'ti-flag', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=md', 'access' => null],
+                ['label' => 'Quality Objectives', 'icon' => 'ti-chart-arrows', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=qo', 'access' => null],
+                ['label' => 'Master List', 'icon' => 'ti-list-details', 'route' => 'qmis/mymanual', 'query' => 'meaction=MAIN&type=ml', 'access' => null],
+                ['label' => 'Document Change Requests', 'icon' => 'ti-file-pencil', 'route' => 'qmis/mydcr', 'query' => 'meaction=MAIN', 'access' => null, 'count' => 'badge'],
+            ],
+        ],
+        [
+            'label' => 'IQA · Internal Quality Audit',
+            'key' => 'iqa',
+            'collapsible' => true,
+            'items' => [
+                ['label' => 'Audit Plans', 'icon' => 'ti-calendar-stats', 'access' => null, 'soon' => true],
+                ['label' => 'Basic Help for Auditors', 'icon' => 'ti-help', 'access' => null, 'soon' => true],
+                ['label' => 'NCARs', 'icon' => 'ti-alert-octagon', 'access' => null, 'soon' => true],
+                ['label' => 'OFIs', 'icon' => 'ti-bulb', 'access' => null, 'soon' => true],
+                ['label' => 'Positive Findings', 'icon' => 'ti-thumb-up', 'access' => null, 'soon' => true],
+                ['label' => 'Checklists', 'icon' => 'ti-checklist', 'access' => null, 'soon' => true],
+                ['label' => 'Audit Programs', 'icon' => 'ti-report-search', 'access' => null, 'soon' => true],
+                ['label' => 'Audit Program DCR', 'icon' => 'ti-file-diff', 'access' => null, 'soon' => true],
+                ['label' => 'Checklist Questions', 'icon' => 'ti-question-mark', 'access' => null, 'soon' => true],
+            ],
+        ],
+    ];
 }

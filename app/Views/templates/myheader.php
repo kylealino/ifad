@@ -28,9 +28,15 @@ if (!$with_sidebar) {
     if (ifad_can_open('sorf')) {
         $role_rows['SORF role'] = drf_current_user()['role_name'];
     }
+    if (ifad_can_open('vrp')) {
+        $role_rows['VRP'] = ifad_vrp_role();
+    }
+    if (ifad_can_open('qmis')) {
+        $role_rows['QMIS'] = ifad_qmis_role();
+    }
     $role_name = $user['position'] !== '' && $user['position'] !== '-' ? $user['position'] : $org_unit;
 } else {
-    $role_name = $system === 'sorf' ? drf_current_user()['role_name'] : $user['role_name'];
+    $role_name = $system === 'sorf' ? drf_current_user()['role_name'] : ($system === 'vrp' ? ifad_vrp_role() : ($system === 'qmis' ? ifad_qmis_role() : $user['role_name']));
     $role_name = $role_name !== '' ? $role_name : 'No role assigned';
     $role_rows = ['Role' => $role_name];
 }
@@ -69,7 +75,7 @@ try {
   <meta name="csrf-token" content="<?= csrf_hash() ?>" data-header="<?= esc(config('Security')->headerName) ?>" />
   <script src="<?=base_url('assets/js/fods-csrf.js?v=1')?>"></script>
   <link rel="stylesheet" href="<?=base_url('assets/css/styles.css')?>" />
-  <link rel="stylesheet" href="<?=base_url('assets/css/fods.css?v=31')?>" />
+  <link rel="stylesheet" href="<?=base_url('assets/css/fods.css?v=34')?>" />
   <?= $headExtra ?? '' ?>
   <script>
     // Apply the remembered collapsed sidebar before first paint (no flicker)
@@ -98,9 +104,25 @@ try {
         // hidden items (the approval pages, opened from Approvals) stay out of the sidebar
         $shown = array_filter($group['items'], fn ($i) => empty($i['hidden']));
         if (!$shown) { continue; } ?>
+        <?php if (!empty($group['collapsible'])): // folds like the office QMIS menus; fods-layout.js ?>
+        <button type="button" class="fods-nav-label fods-nav-fold" data-nav-group="<?= esc($group['key'], 'attr') ?>" data-nav-current="<?= !empty($group['open']) ? '1' : '0' ?>" aria-expanded="<?= !empty($group['open']) ? 'true' : 'false' ?>" aria-controls="fodsNav-<?= esc($group['key'], 'attr') ?>">
+          <span><?= esc($group['label']) ?></span><i class="ti ti-chevron-down"></i>
+        </button>
+        <ul class="fods-nav-list<?= empty($group['open']) ? ' is-folded' : '' ?>" id="fodsNav-<?= esc($group['key'], 'attr') ?>">
+        <?php else: ?>
         <div class="fods-nav-label"><?= esc($group['label']) ?></div>
         <ul class="fods-nav-list">
+        <?php endif; ?>
           <?php foreach ($shown as $item): ?>
+            <?php if (!empty($item['soon'])): // a module still to come: listed, not linked ?>
+            <li>
+              <span class="fods-nav-link is-soon" title="<?= esc($item['label'], 'attr') ?> (coming soon)" aria-disabled="true">
+                <i class="ti <?= $item['icon'] ?>"></i>
+                <span class="fods-nav-text"><?= esc($item['label']) ?></span>
+                <span class="fods-nav-soon">Soon</span>
+              </span>
+            </li>
+            <?php continue; endif; ?>
             <li>
               <a class="fods-nav-link <?= $item['active'] ? 'active' : '' ?>" href="<?= $item['url'] ?>" title="<?= esc($item['label'], 'attr') ?>" <?= $item['active'] ? 'aria-current="page"' : '' ?>>
                 <i class="ti <?= $item['icon'] ?>"></i>

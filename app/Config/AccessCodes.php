@@ -168,4 +168,103 @@ class AccessCodes
     // 47 - PPMP Approval (one step, like LDDAP-ADA / ADA; decided in the PPMP editor)
     public const PPMPAPPROVAL_VIEW    = '47001';
     public const PPMPAPPROVAL_APPROVE = '47005';
+
+    // ---- VRP (IFAD Portal system 3: Vehicle Request Portal and Job Order /
+    //      Repair Request System). Submitting and following one's own requests
+    //      needs no code; these open the staff pages. They do not open FODS
+    //      (ifad_can_open('fods') skips VRP_FAMILIES).
+    public const VRP_FAMILIES = ['48', '49', '50', '51', '52', '53', '54'];
+
+    // 48 - VRP Approval (review and approve / disapprove requests, one step)
+    public const VRPAPPROVAL_VIEW    = '48001';
+    public const VRPAPPROVAL_APPROVE = '48005';
+
+    // 49 - VRP Scheduling (schedule and assign: vehicle + driver, or personnel)
+    public const VRPSCHEDULE_VIEW   = '49001';
+    public const VRPSCHEDULE_UPDATE = '49003';
+
+    // 50 - VRP Service (utilization / service implementation, then completion)
+    public const VRPSERVICE_VIEW   = '50001';
+    public const VRPSERVICE_UPDATE = '50003';
+
+    // 51 - VRP Vehicles (Library: the fleet trips are scheduled on)
+    public const VRPVEHICLE_VIEW   = '51001';
+    public const VRPVEHICLE_ADD    = '51002';
+    public const VRPVEHICLE_UPDATE = '51003';
+    public const VRPVEHICLE_DELETE = '51004';
+
+    // 52 - VRP Drivers (Library: who can be assigned to trips)
+    public const VRPDRIVER_VIEW   = '52001';
+    public const VRPDRIVER_ADD    = '52002';
+    public const VRPDRIVER_UPDATE = '52003';
+    public const VRPDRIVER_DELETE = '52004';
+
+    // 53 - VRP Facilities & Equipment (Library: what job orders are filed on)
+    public const VRPFACILITY_VIEW   = '53001';
+    public const VRPFACILITY_ADD    = '53002';
+    public const VRPFACILITY_UPDATE = '53003';
+    public const VRPFACILITY_DELETE = '53004';
+
+    // 54 - VRP Maintenance Records (services done on vehicles and facilities / equipment)
+    public const VRPMAINT_VIEW   = '54001';
+    public const VRPMAINT_ADD    = '54002';
+    public const VRPMAINT_UPDATE = '54003';
+    public const VRPMAINT_DELETE = '54004';
+
+    // ---- QMIS (IFAD Portal system 4: Quality Management Information System).
+    //      Everyone signed in reads the QMS documents; these control them. They
+    //      do not open FODS (ifad_can_open('fods') skips QMIS_FAMILIES).
+    public const QMIS_FAMILIES = ['55', '56', '57', '58', '59', '60', '61', '62', '63', '64'];
+
+    // 55 - QMIS Quality Manual (document control: add a document, revise or
+    //      update it and its files, delete it). There is no View code: reading is open.
+    public const QMSMANUAL_ADD    = '55002';
+    public const QMSMANUAL_UPDATE = '55003';
+    public const QMSMANUAL_DELETE = '55004';
+
+    // 56 - QMIS Procedures Manual (same as 55, for the Procedures Manual)
+    public const QMSPROC_ADD    = '56002';
+    public const QMSPROC_UPDATE = '56003';
+    public const QMSPROC_DELETE = '56004';
+
+    // 57 - QMIS Work Instructions Manual (same as 55, for the Work Instructions Manual)
+    public const QMSWI_ADD    = '57002';
+    public const QMSWI_UPDATE = '57003';
+    public const QMSWI_DELETE = '57004';
+
+    // 58 - QMIS Forms Manual (same as 55, for the Forms Manual)
+    public const QMSFORM_ADD    = '58002';
+    public const QMSFORM_UPDATE = '58003';
+    public const QMSFORM_DELETE = '58004';
+
+    // 59 - QMIS Functional Objectives (same as 55, for the functional objectives)
+    public const QMSFO_ADD    = '59002';
+    public const QMSFO_UPDATE = '59003';
+    public const QMSFO_DELETE = '59004';
+
+    // 60 - QMIS Quality Policy (same as 55, for the quality policy)
+    public const QMSQP_ADD    = '60002';
+    public const QMSQP_UPDATE = '60003';
+    public const QMSQP_DELETE = '60004';
+
+    // 61 - QMIS Mandate (same as 55, for the mandate)
+    public const QMSMANDATE_ADD    = '61002';
+    public const QMSMANDATE_UPDATE = '61003';
+    public const QMSMANDATE_DELETE = '61004';
+
+    // 62 - QMIS Quality Objectives (same as 55, for the quality objectives)
+    public const QMSQO_ADD    = '62002';
+    public const QMSQO_UPDATE = '62003';
+    public const QMSQO_DELETE = '62004';
+
+    // 63 - QMIS Master List (same as 55, for the master lists)
+    public const QMSML_ADD    = '63002';
+    public const QMSML_UPDATE = '63003';
+    public const QMSML_DELETE = '63004';
+
+    // 64 - QMIS Document Change Requests (an approval family: View and Approve only).
+    // Everyone signed in files requests and follows their own; View lists everyone's,
+    // Approve decides them (an approved request is written into its register).
+    public const QMSDCR_VIEW    = '64001';
+    public const QMSDCR_APPROVE = '64005';
 }

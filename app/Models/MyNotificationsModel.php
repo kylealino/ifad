@@ -44,7 +44,7 @@ class MyNotificationsModel extends Model
         $groups = [];
         if (ifad_can_open('fods')) {
             try {
-                $pending = model('App\Models\MyAssistantModel')->pending_approvals();
+                $pending = model('App\Models\Fods\MyAssistantModel')->pending_approvals();
                 foreach ((array) ($pending['waiting'] ?? []) as $module => $g) {
                     if (empty($g['count'])) {
                         continue;
@@ -78,6 +78,44 @@ class MyNotificationsModel extends Model
                 }
             } catch (\Throwable $e) {
                 log_message('error', 'Notifications (SORF): ' . $e->getMessage());
+            }
+        }
+
+        // VRP: the staff steps this person takes (counts() is 0 for steps they can't act on),
+        // then news on their own requests; each opens Requests on the matching card
+        if (ifad_can_open('vrp')) {
+            try {
+                $counts = model('App\Models\Vrp\MyRequestModel')->counts();
+                $steps = [
+                    'approval' => ['Vehicle / job requests to approve', 'ti-checklist', 'vrp/myrequest?meaction=MAIN&stage=pending', 'For approval'],
+                    'schedule' => ['Requests to schedule', 'ti-calendar-event', 'vrp/myrequest?meaction=MAIN&stage=approved', 'Approved, to be scheduled'],
+                    'service' => ['Trips and job orders to close', 'ti-circle-check', 'vrp/myrequest?meaction=MAIN&stage=ongoing', 'Close them from the trip ticket / job order'],
+                    'returned' => ['Your requests returned', 'ti-arrow-back-up', 'vrp/myrequest?meaction=MAIN&stage=disapproved', 'Correct them and resubmit'],
+                    'upcoming' => ['Your trips and job orders this week', 'ti-calendar', 'vrp/myrequest?meaction=MAIN&stage=ongoing', 'Scheduled in the next 7 days'],
+                    'rate' => ['Your requests to rate', 'ti-star', 'vrp/myrequest?meaction=MAIN&stage=rate', 'Tell us how it went'],
+                ];
+                foreach ($steps as $key => [$label, $icon, $url, $oldest]) {
+                    if (($counts[$key] ?? 0) > 0) {
+                        $groups[] = ['system' => 'VRP', 'label' => $label, 'icon' => $icon, 'count' => (int) $counts[$key], 'url' => site_url($url), 'oldest' => $oldest];
+                    }
+                }
+            } catch (\Throwable $e) {
+                log_message('error', 'Notifications (VRP): ' . $e->getMessage());
+            }
+        }
+
+        // QMIS: Document Change Requests to decide, and the user's own returned ones
+        if (ifad_can_open('qmis')) {
+            try {
+                $c = model('App\Models\Qmis\MyDcrModel')->counts();
+                if ($c['dcr'] > 0) {
+                    $groups[] = ['system' => 'QMIS', 'label' => 'Document change requests to approve', 'icon' => 'ti-file-pencil', 'count' => $c['dcr'], 'url' => site_url('qmis/mydcr?meaction=MAIN&stage=pending'), 'oldest' => 'For approval'];
+                }
+                if ($c['returned'] > 0) {
+                    $groups[] = ['system' => 'QMIS', 'label' => 'Your change requests returned', 'icon' => 'ti-arrow-back-up', 'count' => $c['returned'], 'url' => site_url('qmis/mydcr?meaction=MAIN&stage=disapproved'), 'oldest' => 'Correct them and resubmit'];
+                }
+            } catch (\Throwable $e) {
+                log_message('error', 'Notifications (QMIS): ' . $e->getMessage());
             }
         }
 

@@ -9,137 +9,137 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 $routes->add('mylogin-auth', 'MyLogIn::auth');
 $routes->add('mylogout', 'MyLogIn::logout');
-$routes->get('mydashboard', 'MyDashboard::index',['filter' => 'myauthuser']);
-$routes->get('dashboard/saob-session-data', 'MyDashboard::getSaobSessionData',['filter' => 'myauthuser']);
-$routes->get('mydashboarddev', 'MyDashboardDev::index',['filter' => 'myauthuser']);
+$routes->get('mydashboard', 'Fods\MyDashboard::index',['filter' => 'myauthuser']);
+$routes->get('dashboard/saob-session-data', 'Fods\MyDashboard::getSaobSessionData',['filter' => 'myauthuser']);
+$routes->get('mydashboarddev', 'Fods\MyDashboardDev::index',['filter' => 'myauthuser']);
 
 //User Management - User module
-$routes->get('myua', 'MyUserManagement::index',['filter' => 'myauthuser']);
-$routes->post('myua', 'MyUserManagement::index',['filter' => 'myauthuser']);
+$routes->get('myua', 'Fods\MyUserManagement::index',['filter' => 'myauthuser']);
+$routes->post('myua', 'Fods\MyUserManagement::index',['filter' => 'myauthuser']);
 
 //My Account (profile dropdown): own details, password, profile picture
 $routes->get('myaccount', 'MyAccount::index',['filter' => 'myauthuser']);
 $routes->post('myaccount', 'MyAccount::index',['filter' => 'myauthuser']);
 
 //Data-entity - Autocomplete data hovers
-$routes->post('mydata-entity', 'MyDataEntity::index',['filter' => 'myauthuser']);
-$routes->get('mydata-entity', 'MyDataEntity::index',['filter' => 'myauthuser']);
+$routes->post('mydata-entity', 'Fods\MyDataEntity::index',['filter' => 'myauthuser']);
+$routes->get('mydata-entity', 'Fods\MyDataEntity::index',['filter' => 'myauthuser']);
 
 //Maintenance - Payee module
-$routes->get('mypayee', 'MyPayee::index',['filter' => 'myauthuser']);
-$routes->post('mypayee', 'MyPayee::index',['filter' => 'myauthuser']);
+$routes->get('mypayee', 'Fods\MyPayee::index',['filter' => 'myauthuser']);
+$routes->post('mypayee', 'Fods\MyPayee::index',['filter' => 'myauthuser']);
 
 //Maintenance - Projects module
-$routes->get('myproject', 'MyProject::index',['filter' => 'myauthuser']);
-$routes->post('myproject', 'MyProject::index',['filter' => 'myauthuser']);
+$routes->get('myproject', 'Fods\MyProject::index',['filter' => 'myauthuser']);
+$routes->post('myproject', 'Fods\MyProject::index',['filter' => 'myauthuser']);
 
 //Maintenance - UACS module
-$routes->get('myuacs', 'MyUACS::index',['filter' => 'myauthuser']);
-$routes->post('myuacs', 'MyUACS::index',['filter' => 'myauthuser']);
+$routes->get('myuacs', 'Fods\MyUACS::index',['filter' => 'myauthuser']);
+$routes->post('myuacs', 'Fods\MyUACS::index',['filter' => 'myauthuser']);
 
 //Record history (the History window on each module)
 $routes->get('myhistory', 'MyHistory::index',['filter' => 'myauthuser']);
 
 //Administration - Approver Mapping module
-$routes->get('myapprovermap', 'MyApproverMap::index',['filter' => 'myauthuser']);
-$routes->post('myapprovermap', 'MyApproverMap::index',['filter' => 'myauthuser']);
+$routes->get('myapprovermap', 'Fods\MyApproverMap::index',['filter' => 'myauthuser']);
+$routes->post('myapprovermap', 'Fods\MyApproverMap::index',['filter' => 'myauthuser']);
 
 //Budget - Budget Allotment module
-$routes->get('mybudgetallotment', 'MyBudgetAllotment::index',['filter' => 'myauthuser']);
-$routes->post('mybudgetallotment', 'MyBudgetAllotment::index',['filter' => 'myauthuser']);
+$routes->get('mybudgetallotment', 'Fods\MyBudgetAllotment::index',['filter' => 'myauthuser']);
+$routes->post('mybudgetallotment', 'Fods\MyBudgetAllotment::index',['filter' => 'myauthuser']);
 
-$routes->get('mybudgetapproval', 'MyBudgetApproval::index',['filter' => 'myauthuser']);
-$routes->post('mybudgetapproval', 'MyBudgetApproval::index',['filter' => 'myauthuser']);
+$routes->get('mybudgetapproval', 'Fods\MyBudgetApproval::index',['filter' => 'myauthuser']);
+$routes->post('mybudgetapproval', 'Fods\MyBudgetApproval::index',['filter' => 'myauthuser']);
 
 //File uploading
-$routes->post('uploadFile', 'Upload::index',['filter' => 'myauthuser']);
+$routes->post('uploadFile', 'Fods\Upload::index',['filter' => 'myauthuser']);
 
 //OBLIGATIONS - one ORS / BURS page (loads, saves, certifies and prints through myors / myburs)
-$routes->get('myobligation', 'MyObligation::index',['filter' => 'myauthuser']);
-$routes->post('myobligation', 'MyObligation::index',['filter' => 'myauthuser']);
+$routes->get('myobligation', 'Fods\MyObligation::index',['filter' => 'myauthuser']);
+$routes->post('myobligation', 'Fods\MyObligation::index',['filter' => 'myauthuser']);
 
 //ORS - ORS module (MAIN redirects to myobligation)
-$routes->get('myors', 'MyOrs::index',['filter' => 'myauthuser']);
-$routes->post('myors', 'MyOrs::index',['filter' => 'myauthuser']);
+$routes->get('myors', 'Fods\MyOrs::index',['filter' => 'myauthuser']);
+$routes->post('myors', 'Fods\MyOrs::index',['filter' => 'myauthuser']);
 
 //ORS - ORS APPROVAL module
-$routes->get('myorsapproval', 'MyOrsApproval::index',['filter' => 'myauthuser']);
-$routes->post('myorsapproval', 'MyOrsApproval::index',['filter' => 'myauthuser']);
+$routes->get('myorsapproval', 'Fods\MyOrsApproval::index',['filter' => 'myauthuser']);
+$routes->post('myorsapproval', 'Fods\MyOrsApproval::index',['filter' => 'myauthuser']);
 
 //BURS - BURS module
-$routes->get('myburs', 'MyBurs::index',['filter' => 'myauthuser']);
-$routes->post('myburs', 'MyBurs::index',['filter' => 'myauthuser']);
+$routes->get('myburs', 'Fods\MyBurs::index',['filter' => 'myauthuser']);
+$routes->post('myburs', 'Fods\MyBurs::index',['filter' => 'myauthuser']);
 
 //BURS APPROVAL - BURS certification (Box A / Box B)
-$routes->get('mybursapproval', 'MyBursApproval::index',['filter' => 'myauthuser']);
-$routes->post('mybursapproval', 'MyBursApproval::index',['filter' => 'myauthuser']);
+$routes->get('mybursapproval', 'Fods\MyBursApproval::index',['filter' => 'myauthuser']);
+$routes->post('mybursapproval', 'Fods\MyBursApproval::index',['filter' => 'myauthuser']);
 
 //SAOB - SAOB module
-$routes->get('mysaobrpt', 'MySaobReport::index',['filter' => 'myauthuser']);
-$routes->post('mysaobrpt', 'MySaobReport::index',['filter' => 'myauthuser']);
+$routes->get('mysaobrpt', 'Fods\MySaobReport::index',['filter' => 'myauthuser']);
+$routes->post('mysaobrpt', 'Fods\MySaobReport::index',['filter' => 'myauthuser']);
 
 //PR - PR module
-$routes->get('mypr', 'MyPR::index',['filter' => 'myauthuser']);
-$routes->post('mypr', 'MyPR::index',['filter' => 'myauthuser']);
+$routes->get('mypr', 'Fods\MyPR::index',['filter' => 'myauthuser']);
+$routes->post('mypr', 'Fods\MyPR::index',['filter' => 'myauthuser']);
 
 //PR APPROVAL - Box A requesting office / Box B approval
-$routes->get('myprapproval', 'MyPRApproval::index',['filter' => 'myauthuser']);
-$routes->post('myprapproval', 'MyPRApproval::index',['filter' => 'myauthuser']);
+$routes->get('myprapproval', 'Fods\MyPRApproval::index',['filter' => 'myauthuser']);
+$routes->post('myprapproval', 'Fods\MyPRApproval::index',['filter' => 'myauthuser']);
 
 //PO - Purchase Order module (prepared from a PR)
-$routes->get('mypo', 'MyPO::index',['filter' => 'myauthuser']);
-$routes->post('mypo', 'MyPO::index',['filter' => 'myauthuser']);
+$routes->get('mypo', 'Fods\MyPO::index',['filter' => 'myauthuser']);
+$routes->post('mypo', 'Fods\MyPO::index',['filter' => 'myauthuser']);
 
 //PO APPROVAL - Box A accounting / Box B approval
-$routes->get('mypoapproval', 'MyPOApproval::index',['filter' => 'myauthuser']);
-$routes->post('mypoapproval', 'MyPOApproval::index',['filter' => 'myauthuser']);
+$routes->get('mypoapproval', 'Fods\MyPOApproval::index',['filter' => 'myauthuser']);
+$routes->post('mypoapproval', 'Fods\MyPOApproval::index',['filter' => 'myauthuser']);
 
 //PRODUCTS - PRODUCTS module
-$routes->get('myproducts', 'MyProducts::index',['filter' => 'myauthuser']);
-$routes->post('myproducts', 'MyProducts::index',['filter' => 'myauthuser']);
+$routes->get('myproducts', 'Fods\MyProducts::index',['filter' => 'myauthuser']);
+$routes->post('myproducts', 'Fods\MyProducts::index',['filter' => 'myauthuser']);
 
 //ABSTRACT - ABSTRACT module
-$routes->get('myabstract', 'MyAbstract::index',['filter' => 'myauthuser']);
-$routes->post('myabstract', 'MyAbstract::index',['filter' => 'myauthuser']);
+$routes->get('myabstract', 'Fods\MyAbstract::index',['filter' => 'myauthuser']);
+$routes->post('myabstract', 'Fods\MyAbstract::index',['filter' => 'myauthuser']);
 
 //PPMP - PPMP module
-$routes->get('myppmp', 'MyPPMP::index',['filter' => 'myauthuser']);
-$routes->post('myppmp', 'MyPPMP::index',['filter' => 'myauthuser']);
+$routes->get('myppmp', 'Fods\MyPPMP::index',['filter' => 'myauthuser']);
+$routes->post('myppmp', 'Fods\MyPPMP::index',['filter' => 'myauthuser']);
 
 //REPORTS
-$routes->get('export-csv', 'MySaobReport::exportCsv',['filter' => 'myauthuser']);
-$routes->get('monthly-export-csv', 'MySaobReport::monthlyExportCsv',['filter' => 'myauthuser']);
-$routes->get('saob-export-csv', 'MySaobReport::saobExportCsv',['filter' => 'myauthuser']);
+$routes->get('export-csv', 'Fods\MySaobReport::exportCsv',['filter' => 'myauthuser']);
+$routes->get('monthly-export-csv', 'Fods\MySaobReport::monthlyExportCsv',['filter' => 'myauthuser']);
+$routes->get('saob-export-csv', 'Fods\MySaobReport::saobExportCsv',['filter' => 'myauthuser']);
 
 //ACCOUNTING
 //DISBURSEMENT - DISBURSEMENT module
-$routes->get('mydisbursement', 'MyDisbursement::index',['filter' => 'myauthuser']);
-$routes->post('mydisbursement', 'MyDisbursement::index',['filter' => 'myauthuser']);
+$routes->get('mydisbursement', 'Fods\MyDisbursement::index',['filter' => 'myauthuser']);
+$routes->post('mydisbursement', 'Fods\MyDisbursement::index',['filter' => 'myauthuser']);
 
 //DISBURSEMENT APPROVAL - DV certification (Box A / accounting)
-$routes->get('mydisbursementapproval', 'MyDisbursementApproval::index',['filter' => 'myauthuser']);
-$routes->post('mydisbursementapproval', 'MyDisbursementApproval::index',['filter' => 'myauthuser']);
+$routes->get('mydisbursementapproval', 'Fods\MyDisbursementApproval::index',['filter' => 'myauthuser']);
+$routes->post('mydisbursementapproval', 'Fods\MyDisbursementApproval::index',['filter' => 'myauthuser']);
 
 //Cashier
 //LDDAP-ADA - LDDAP-ADA module
-$routes->get('mylddapada', 'MyLDDAPADA::index',['filter' => 'myauthuser']);
-$routes->post('mylddapada', 'MyLDDAPADA::index',['filter' => 'myauthuser']);
+$routes->get('mylddapada', 'Fods\MyLDDAPADA::index',['filter' => 'myauthuser']);
+$routes->post('mylddapada', 'Fods\MyLDDAPADA::index',['filter' => 'myauthuser']);
 
 //LDDAP-ADA APPROVAL
-$routes->get('mylddapadaapproval', 'MyLDDAPADAApproval::index',['filter' => 'myauthuser']);
-$routes->post('mylddapadaapproval', 'MyLDDAPADAApproval::index',['filter' => 'myauthuser']);
+$routes->get('mylddapadaapproval', 'Fods\MyLDDAPADAApproval::index',['filter' => 'myauthuser']);
+$routes->post('mylddapadaapproval', 'Fods\MyLDDAPADAApproval::index',['filter' => 'myauthuser']);
 
 //RCI - RCI module
-$routes->get('myrci', 'MyRCI::index',['filter' => 'myauthuser']);
-$routes->post('myrci', 'MyRCI::index',['filter' => 'myauthuser']);
+$routes->get('myrci', 'Fods\MyRCI::index',['filter' => 'myauthuser']);
+$routes->post('myrci', 'Fods\MyRCI::index',['filter' => 'myauthuser']);
 
 //MESSAGES - chats between users (topbar messages icon)
 $routes->get('mymessages', 'MyMessages::index',['filter' => 'myauthuser']);
 $routes->post('mymessages', 'MyMessages::index',['filter' => 'myauthuser']);
 
 //ASSISTANT - FODS Assistant: AI chat over FODS data (read-only, follows the user's access)
-$routes->get('myassistant', 'MyAssistant::index',['filter' => 'myauthuser']);
-$routes->post('myassistant', 'MyAssistant::index',['filter' => 'myauthuser']);
+$routes->get('myassistant', 'Fods\MyAssistant::index',['filter' => 'myauthuser']);
+$routes->post('myassistant', 'Fods\MyAssistant::index',['filter' => 'myauthuser']);
 
 //HELPDESK - support tickets (topbar helpdesk icon, beside messages)
 $routes->get('myhelpdesk', 'MyHelpdesk::index',['filter' => 'myauthuser']);
@@ -147,18 +147,45 @@ $routes->post('myhelpdesk', 'MyHelpdesk::index',['filter' => 'myauthuser']);
 $routes->get('mynotifications', 'MyNotifications::index',['filter' => 'myauthuser']);
 
 // SUPPORT - Support Chat System (old, replaced by mymessages)
-$routes->get('support', 'Support::index', ['filter' => 'myauthuser']);
-$routes->post('support', 'Support::index', ['filter' => 'myauthuser']);
+$routes->get('support', 'Fods\Support::index', ['filter' => 'myauthuser']);
+$routes->post('support', 'Fods\Support::index', ['filter' => 'myauthuser']);
 
 //Cashier
 //ADA - ADA module
-$routes->get('myada', 'MyADA::index',['filter' => 'myauthuser']);
-$routes->post('myada', 'MyADA::index',['filter' => 'myauthuser']);
+$routes->get('myada', 'Fods\MyADA::index',['filter' => 'myauthuser']);
+$routes->post('myada', 'Fods\MyADA::index',['filter' => 'myauthuser']);
 
 //ADA APPROVAL
-$routes->get('myadaapproval', 'MyADAApproval::index',['filter' => 'myauthuser']);
-$routes->post('myadaapproval', 'MyADAApproval::index',['filter' => 'myauthuser']);
-//IFAD PORTAL - the systems a user may open (FODS, SORF, more to come)
+$routes->get('myadaapproval', 'Fods\MyADAApproval::index',['filter' => 'myauthuser']);
+$routes->post('myadaapproval', 'Fods\MyADAApproval::index',['filter' => 'myauthuser']);
+//IFAD PORTAL - SYSTEM 3: VRP (Vehicle Request Portal and Job Order / Repair Request System).
+// Its pages live under vrp/ (App\Controllers\Vrp), one GET + POST route each. Every
+// signed-in user may open VRP (Requests: the whole flow on one page); the Library
+// and Records pages check their own access codes.
+$routes->group('vrp', ['namespace' => 'App\Controllers\Vrp', 'filter' => 'myauthuser'], static function ($routes) {
+    $routes->get('/', static fn () => redirect()->to(site_url('vrp/myrequest?meaction=MAIN')));
+    foreach (['myrequest' => 'MyRequest', 'mytracking' => 'MyTracking', 'myvehicles' => 'MyVehicles', 'mydrivers' => 'MyDrivers', 'myfacilities' => 'MyFacilities', 'mymaintenance' => 'MyMaintenance'] as $path => $controller) {
+        $routes->get($path, $controller . '::index');
+        $routes->post($path, $controller . '::index');
+    }
+    // the flow's former pages: old links open Requests on the matching card
+    foreach (['myapproval' => 'pending', 'myschedule' => 'approved', 'myservice' => 'ongoing'] as $path => $stage) {
+        $routes->get($path, 'MyRequest::moved/' . $stage);
+    }
+});
+
+//IFAD PORTAL - SYSTEM 4: QMIS (Quality Management Information System). Its pages live
+// under qmis/ (App\Controllers\Qmis). Every signed-in user reads the QMS documents;
+// the QMIS access codes control them. One manual engine (mymanual?type=qm|...).
+$routes->group('qmis', ['namespace' => 'App\Controllers\Qmis', 'filter' => 'myauthuser'], static function ($routes) {
+    $routes->get('/', static fn () => redirect()->to(site_url('qmis/mymanual?meaction=MAIN&type=qm')));
+    $routes->get('mymanual', 'MyManual::index');
+    $routes->post('mymanual', 'MyManual::index');
+    $routes->get('mydcr', 'MyDcr::index');
+    $routes->post('mydcr', 'MyDcr::index');
+});
+
+//IFAD PORTAL - the systems a user may open (FODS, SORF, VRP, more to come)
 $routes->get('portal', 'Portal::index',['filter' => 'myauthuser']);
 $routes->get('portal/(:segment)', 'Portal::soon/$1',['filter' => 'myauthuser']);
 
